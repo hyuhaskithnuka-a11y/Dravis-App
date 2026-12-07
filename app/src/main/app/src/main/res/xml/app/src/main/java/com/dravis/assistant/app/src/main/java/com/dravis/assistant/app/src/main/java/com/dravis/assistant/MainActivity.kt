@@ -30,7 +30,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
     private lateinit var scanOverlay: Blue3DScanView
     private lateinit var brain: DravisBrain
 
-    private val apiKey = "YOUR_GEMINI_API_KEY"
+    private val apiKey = "AQ.Ab8RN6LF4ejHmZqHPsAPAEtA5O_-5oH7zJvTVh-dFFBZD6n18w"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
