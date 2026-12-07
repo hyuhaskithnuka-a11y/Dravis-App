@@ -18,25 +18,13 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Create Gradle Wrapper & App Build
-        env:
-          ANDROID_HOME: /usr/local/lib/android/sdk
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Create Project Files & Build APK
         run: |
-          mkdir -p gradle/wrapper
-          cat << 'EOF' > gradle/wrapper/gradle-wrapper.properties
-          distributionBase=GRADLE_USER_HOME
-          distributionPath=wrapper/dists
-          distributionUrl=https\://services.gradle.org/distributions/gradle-8.7-bin.zip
-          zipStoreBase=GRADLE_USER_HOME
-          zipStorePath=wrapper/dists
-          EOF
-
-          cat << 'EOF' > gradlew
-          #!/usr/bin/env sh
-          exec gradle "$@"
-          EOF
-          chmod +x gradlew
-
           cat << 'EOF' > settings.gradle
           pluginManagement {
               repositories {
@@ -94,7 +82,6 @@ jobs:
           }
           EOF
 
-          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --sdk_root=$ANDROID_HOME "platforms;android-35" "build-tools;35.0.0" || true
           gradle assembleDebug --no-daemon
 
       - name: Upload APK
